@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(255, 0, 0, 0.85), rgba(200, 0, 0, 0.95)), 
+                        repeating-linear-gradient(45deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px, 
+                        transparent 2px, transparent 4px);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            background-color: #ff0000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .amount-display {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 20px;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+        
+        .timer-container {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        #timer {
+            font-size: 42px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+            letter-spacing: 2px;
+        }
+        
+        .qr-container {
+            margin: 25px 0;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(to bottom, #4CAF50, #2E7D32);
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 15px;
+            box-shadow: 0 4px 0 #1B5E20, 0 6px 8px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(to bottom, #66BB6A, #388E3C);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #1B5E20, 0 4px 6px rgba(0, 0, 0, 0.4);
+        }
+        
+        .form-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 2px solid #ccc;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to bottom, #ff3333, #cc0000);
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 15px;
+            box-shadow: 0 4px 0 #990000, 0 6px 8px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to bottom, #ff4444, #dd0000);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #990000, 0 4px 6px rgba(0, 0, 0, 0.4);
+        }
+        
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            #timer {
+                font-size: 32px;
+            }
+            
+            .btn, .download-btn {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">P</div>
+            <h1>Secure Payment Gateway</h1>
+        </div>
+        
+        <div class="amount-display">
+            Payment Amount: ₹200
+        </div>
+        
+        <div class="timer-container">
+            <p>Complete payment within:</p>
+            <div id="timer">10:00</div>
+        </div>
+        
+        <div class="qr-container">
+            <!-- QR Code will be generated here -->
+            <div id="qrcode"></div>
+        </div>
+        
+        <button id="downloadQR" class="download-btn">Download QR Code</button>
+        
+        <div class="form-group">
+            <label for="utr">Enter UTR Number:</label>
+            <input type="text" id="utr" placeholder="Enter your UTR number after payment">
+        </div>
+        
+        <a href="upi://pay?pa=ramlakhankushwaha1973@oksbi&pn=Ram%20Lakhankushwaha&am=200&cu=INR&tn=Payment" class="btn">Use link to pay now</a>
+        
+        <div class="footer">
+            <p>This is a secure payment gateway. Your transaction is protected.</p>
+        </div>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    
+    <script>
+        // Timer functionality
+        let timeLeft = 600; // 10 minutes in seconds
+        const timerElement = document.getElementById('timer');
+        
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerElement.textContent = "Time's Up!";
+                timerElement.style.color = "#ff3333";
+                alert("Payment time has expired. Please refresh the page to start again.");
+            } else {
+                timeLeft--;
+            }
+        }
+        
+        const timerInterval = setInterval(updateTimer, 1000);
+        
+        // Generate QR Code
+        const qrCodeElement = document.getElementById('qrcode');
+        const paymentLink = "upi://pay?pa=ramlakhankushwaha1973@oksbi&pn=Ram%20Lakhankushwaha&am=200&cu=INR&tn=Payment";
+        
+        // Create QR code
+        const qrCode = new QRCode(qrCodeElement, {
+            text: paymentLink,
+            width: 200,
+            height: 200,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+        
+        // Add event listener to the UTR input field
+        document.getElementById('utr').addEventListener('input', function() {
+            if(this.value.length > 0) {
+                this.style.borderColor = '#4CAF50';
+            } else {
+                this.style.borderColor = '#ccc';
+            }
+        });
+        
+        // Download QR Code functionality
+        document.getElementById('downloadQR').addEventListener('click', function() {
+            // Get the canvas element containing the QR code
+            const canvas = qrCodeElement.querySelector('canvas');
+            
+            // Create a temporary link for downloading
+            const link = document.createElement('a');
+            link.download = 'payment-qr-code.png';
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show download confirmation
+            this.textContent = 'QR Code Downloaded!';
+            this.style.background = 'linear-gradient(to bottom, #2E7D32, #1B5E20)';
+            
+            // Reset button text after 2 seconds
+            setTimeout(() => {
+                this.textContent = 'Download QR Code';
+                this.style.background = 'linear-gradient(to bottom, #4CAF50, #2E7D32)';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
